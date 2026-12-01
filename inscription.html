@@ -2,53 +2,91 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Inscription - Club de Code</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez le TEK-UP Code Club et ses ateliers de programmation.">
+    <meta name="author" content="Nom Prénom">
+    <title>Inscription — TEK-UP Code Club</title>
+    
 </head>
 <body id="top">
-    <!-- Menu commun -->
-    <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="activites.html">Activités</a></li>
-        <li><a href="inscription.html" aria-current="page">Inscription</a></li>
-    </ul>
-    <hr>
-
-    <h1>Inscription</h1>
-
-    <h2>Étapes d'inscription</h2>
-    <ol>
-        <li>Consulter les <a href="activites.html#planning">horaires des ateliers</a> pour choisir vos créneaux.</li>
-        <li>Remplir le formulaire papier fourni à l'accueil.</li>
-        <li>Régler la cotisation annuelle.</li>
-    </ol>
-
-    <h2>Conditions</h2>
-    <ul>
-        <li>Être étudiant ou membre du personnel.</li>
-        <li>Accepter la charte du club.</li>
-    </ul>
-    <h2>Tarifs</h2>
-    <p>Profitez de notre offre de lancement : <del>50 €</del> <ins>30 €</ins> pour l'année !</p>
-
-    <hr>
-    <!-- Pied de page commun -->
-    <p>
-        <a href="mailto:contact@club.com?subject=Demande%20d'informations">Nous envoyer un email</a> | 
-        <a href="tel:+33612345678">Nous appeler (+33 6 12 34 56 78)</a>
-    </p>
-    <small>&copy; 2024 Club de Code. Tous droits réservés.</small>
-</body>
-</html>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription — TEK-UP Code Club</title>
-    <meta name="description" content="Rejoignez le TEK-UP Code Club et participez à ses activités de programmation.">
-    <meta name="author" content="Nom Prénom">
-</head>
-<body>
-    <!-- Cette page accueillera le formulaire d'inscription dans les TP suivants. -->
-
-    <p>La page d'inscription sera bientôt disponible. Vous pourrez bientôt rejoindre le club ici.</p>
-
-    <p>&copy; 2026&nbsp;&mdash;&nbsp;TEK-UP Code Club. Tous droits réservés.</p>
+<header>
+    <a href="index.html"><img src="images/logo-code-club.svg" alt="Retour à l’accueil du TEK-UP Code Club" width="180" height="60"></a>
+    <p><strong>TEK-UP Code Club</strong></p>
+    <nav aria-label="Menu principal"><ul><li><a href="index.html">Accueil</a></li><li><a href="activities.html">Activités</a></li><li><a href="inscription.html" aria-current="page">Inscription</a></li></ul></nav>
+</header>
+<main>
+    <h1>Formulaire d’inscription</h1>
+    <p>Complétez les champs ci-dessous pour rejoindre le TEK-UP Code Club.</p>
+    <form action="merci.html" method="get">
+        <fieldset>
+            <legend>Vos coordonnées</legend>
+            <p><label for="nom">Nom complet (3 caractères minimum) :</label><br>
+            <input type="text" id="nom" name="nom" minlength="3" required autocomplete="name"></p>
+            <p><label for="email">Adresse e-mail :</label><br>
+            <input type="email" id="email" name="email" required autocomplete="email"></p>
+            <p><label for="telephone">Téléphone (8 chiffres) :</label><br>
+            <input type="tel" id="telephone" name="telephone" pattern="[0-9]{8}" title="Saisissez exactement 8 chiffres." required autocomplete="tel"></p>
+            <p><label for="naissance">Date de naissance :</label><br>
+            <input type="date" id="naissance" name="naissance" autocomplete="bday"></p>
+        </fieldset>
+        <fieldset>
+            <legend>Niveau d’études</legend>
+            <p><input type="radio" id="niveau-licence" name="niveau" value="licence" required>
+            <label for="niveau-licence">Licence</label></p>
+            <p><input type="radio" id="niveau-master" name="niveau" value="master">
+            <label for="niveau-master">Master</label></p>
+            <p><input type="radio" id="niveau-autre" name="niveau" value="autre">
+            <label for="niveau-autre">Autre</label></p>
+        </fieldset>
+        <fieldset>
+            <legend>Activités qui vous intéressent</legend>
+            <p><input type="checkbox" id="interet-web" name="interets" value="web">
+            <label for="interet-web">Développement web</label></p>
+            <p><input type="checkbox" id="interet-python" name="interets" value="python">
+            <label for="interet-python">Python</label></p>
+            <p><input type="checkbox" id="interet-hackathon" name="interets" value="hackathon">
+            <label for="interet-hackathon">Hackathon</label></p>
+        </fieldset>
+        <fieldset>
+            <legend>Vos préférences</legend>
+            <p><label for="atelier">Atelier préféré :</label><br>
+            <select id="atelier" name="atelier">
+                <optgroup label="Développement web">
+                    <option value="html-css">HTML / CSS</option>
+                    <option value="javascript">JavaScript</option>
+                </optgroup>
+                <optgroup label="Programmation">
+                    <option value="python">Python</option>
+                    <option value="algorithmique">Algorithmique</option>
+                </optgroup>
+            </select></p>
+            <p><label for="langage">Langage principal :</label><br>
+            <input type="text" id="langage" name="langage" list="langages">
+            <datalist id="langages">
+                <option value="HTML"><option value="CSS"><option value="JavaScript"><option value="Python"><option value="Java">
+            </datalist></p>
+            <p><label for="motivation">Votre motivation (500 caractères maximum) :</label><br>
+            <textarea id="motivation" name="motivation" maxlength="500" rows="5" cols="40"></textarea></p>
+        </fieldset>
+        <p><input type="checkbox" id="reglement" name="reglement" value="accepte" required>
+        <label for="reglement">J’accepte le <a href="docs/reglement-hackathon.pdf">règlement du club</a>.</label></p>
+        <p><button type="submit">Envoyer</button>
+        <button type="reset">Effacer</button></p>
+    </form>
+    <!-- Expériences à réaliser avec le navigateur :
+    1. Formulaire vide : le navigateur signale les champs obligatoires manquants (nom, e-mail, niveau, règlement) et les formats invalides.
+    2. Avec des données fictives, l’URL de merci.html contient les paires name=valeur. Chaque champ nommé et renseigné est transmis. Un champ sans name n’est pas envoyé. Les cases cochées sont envoyées avec leur value ; les cases décochées ne sont pas transmises. Plusieurs cases portant le même name produisent plusieurs valeurs.
+    3. Après suppression de required dans les outils de développement, le navigateur n’applique plus cette contrainte à ce champ : la validation HTML côté client peut être modifiée par l’utilisateur.
+    4. POST évite d’ajouter les données dans l’URL et convient mieux aux données de formulaire, mais ne chiffre pas les échanges. Il faut HTTPS, une validation côté serveur et une protection adaptée des données.
+    -->
+</main>
+<footer>
+    <address>
+        TEK-UP Code Club — TEK-UP, Ariana, Tunisie<br>
+        E-mail : <a href="mailto:contact@tek-up.tn?subject=Demande%20d%27information">contact@tek-up.tn</a><br>
+        Téléphone : <a href="tel:+21670000000">70 000 000</a>
+    </address>
+    <small>&copy; 2026 TEK-UP Code Club. Tous droits réservés.</small>
+</footer>
 </body>
 </html>
